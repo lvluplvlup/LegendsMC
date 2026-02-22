@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>LegendMc Network</title>
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#0d0d15;
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+header{
+padding:25px;
+font-size:45px;
+font-weight:bold;
+background:linear-gradient(90deg,#00f7ff,#0066ff,#8a2be2);
+background-size:300%;
+animation:neon 6s infinite linear;
+}
+
+@keyframes neon{
+0%{background-position:0%}
+100%{background-position:300%}
+}
+
+.section{
+padding:40px 20px;
+}
+
+.card{
+background:#141422;
+padding:15px;
+margin:15px;
+border-radius:15px;
+display:inline-block;
+width:260px;
+box-shadow:0 0 20px #00f7ff33;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+box-shadow:0 0 25px #00f7ff;
+}
+
+.card img{
+width:100%;
+border-radius:10px;
+height:150px;
+object-fit:cover;
+}
+
+button{
+padding:8px 15px;
+margin-top:10px;
+border:none;
+border-radius:8px;
+background:#00f7ff;
+cursor:pointer;
+font-weight:bold;
+}
+
+.admin-panel{
+display:none;
+background:#111;
+padding:20px;
+margin:20px;
+border-radius:15px;
+}
+
+input,textarea{
+width:90%;
+padding:8px;
+margin:5px;
+border-radius:8px;
+border:none;
+}
+
+footer{
+padding:20px;
+background:#05050a;
+margin-top:40px;
+font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<header>🌌 LegendMc Network</header>
+
+<div class="section">
+<h2>🎮 Server Info</h2>
+<p><b>JAVA:</b> legendmc.cbu.net:25064</p>
+<p><b>BEDROCK:</b> Legendmc.cbu.net</p>
+<p><b>PORT:</b> 25064</p>
+</div>
+
+<div class="section">
+<h2>🛒 Store</h2>
+<div id="store"></div>
+</div>
+
+<div class="section">
+<h2>📢 Advertisements</h2>
+<div id="ads"></div>
+</div>
+
+<div class="section">
+<h3>📩 Purchase & Ads Contact</h3>
+<p>Discord: palestine_26414</p>
+<p>Instagram: f5m.auth</p>
+</div>
+
+<div class="section">
+<button onclick="adminLogin()">👑 Admin Dashboard</button>
+
+<div class="admin-panel" id="adminPanel">
+
+<h3>➕ Add Product</h3>
+<input type="text" id="pName" placeholder="Product Name">
+<input type="text" id="pPrice" placeholder="Price">
+<input type="text" id="pImage" placeholder="Image URL">
+<button onclick="addProduct()">Add Product</button>
+
+<h3>➕ Add Advertisement</h3>
+<input type="text" id="aName" placeholder="Ad Title">
+<textarea id="aDesc" placeholder="Ad Description"></textarea>
+<input type="text" id="aImage" placeholder="Ad Image URL">
+<button onclick="addAd()">Add Advertisement</button>
+
+<h3>🗑 Clear All (Admin Only)</h3>
+<button onclick="clearAll()">Delete Everything</button>
+
+</div>
+</div>
+
+<footer>
+© 2026 LegendMc Network - All Rights Reserved  
+<br>
+Ads & Business: Discord palestine_26414 | Insta f5m.auth
+</footer>
+
+<script>
+let adminCode="F5M";
+
+function adminLogin(){
+let code=prompt("Enter Admin Code:");
+if(code===adminCode){
+document.getElementById("adminPanel").style.display="block";
+alert("Admin Access Granted 👑");
+}else{
+alert("Wrong Code!");
+}
+}
+
+function addProduct(){
+let name=pName.value;
+let price=pPrice.value;
+let image=pImage.value;
+
+let products=JSON.parse(localStorage.getItem("products"))||[];
+products.push({name,price,image});
+localStorage.setItem("products",JSON.stringify(products));
+loadProducts();
+}
+
+function addAd(){
+let name=aName.value;
+let desc=aDesc.value;
+let image=aImage.value;
+
+let adsData=JSON.parse(localStorage.getItem("ads"))||[];
+adsData.push({name,desc,image});
+localStorage.setItem("ads",JSON.stringify(adsData));
+loadAds();
+}
+
+function clearAll(){
+localStorage.clear();
+loadProducts();
+loadAds();
+}
+
+function loadProducts(){
+let products=JSON.parse(localStorage.getItem("products"))||[];
+store.innerHTML="";
+products.forEach((p,i)=>{
+store.innerHTML+=`
+<div class="card">
+<img src="${p.image}">
+<h3>${p.name}</h3>
+<p>💰 ${p.price}</p>
+<button onclick="contact()">Buy Now</button>
+</div>`;
+});
+}
+
+function loadAds(){
+let adsData=JSON.parse(localStorage.getItem("ads"))||[];
+document.getElementById("ads").innerHTML="";
+adsData.forEach(a=>{
+document.getElementById("ads").innerHTML+=`
+<div class="card">
+<img src="${a.image}">
+<h3>${a.name}</h3>
+<p>${a.desc}</p>
+</div>`;
+});
+}
+
+function contact(){
+window.open("https://discord.com","_blank");
+}
+
+loadProducts();
+loadAds();
+</script>
+
+</body>
+  </html>
